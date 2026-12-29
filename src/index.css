@@ -1,0 +1,8 @@
+* { box-sizing:border-box }
+body { margin:0; background:#faf9f7; color:#20211f; font:500 14px Inter,"Segoe UI",Arial,sans-serif; -webkit-font-smoothing:antialiased }
+button,input { cursor:pointer; font:inherit; margin:0 }
+button { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #eaeaea; border-radius:24px; background:white; color:inherit; transition:background .16s,transform .16s }
+button:active { transform:scale(.97) }
+svg { width:18px; height:18px; stroke-width:1.75 }
+h1,h2 { margin:0 }
+[hidden] { display:none }
