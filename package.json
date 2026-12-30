@@ -9,18 +9,23 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "generate:tea": "node scripts/generate-tea-model.mjs"
   },
   "dependencies": {
+    "@react-three/drei": "10.7.6",
+    "@react-three/fiber": "9.4.0",
     "@rive-app/react-canvas": "^4.45.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "0.180.0",
     "@vitejs/devtools": "^0.9.2",
     "@vitejs/devtools-rolldown": "^0.9.2",
     "@vitejs/devtools-vite": "^0.9.2",

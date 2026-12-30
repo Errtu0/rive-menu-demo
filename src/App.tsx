@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Coffee, Layers, ShoppingBag, Utensils, Wind, LayoutGrid } from 'lucide-react'
 import { RuntimeLoader } from '@rive-app/react-canvas'
 import wasm from '@rive-app/canvas/rive.wasm?url'
 import RiveMenuCard, { type Product } from './RiveMenuCard'
 import './App.css'
+
+const Shisha3DCard = lazy(() => import("./Shisha3DCard"))
+const Tea3DCard = lazy(() => import("./Tea3DCard"))
 
 RuntimeLoader.setWasmUrl(wasm)
 
@@ -22,6 +25,7 @@ const products: Product[] = [
 ]
 
 export default function App() {
+  const [show3D, set3D] = useState(false)
   const [category, select] = useState(0)
   const [count, setCount] = useState(0)
   return <>
@@ -31,11 +35,23 @@ export default function App() {
     </div></header>
     <main className="wrap">
       <div className="intro">
-        <div><h1>QR Menü</h1><small><Layers/>5 animasyon <i/> 115 KB</small></div>
-        <nav aria-label="Kategoriler">{categories.map(([name, Icon], index) =>
+        <div><h1>QR Menü</h1><small><Layers/>{show3D ? '2 model · 2,99 MB' : '5 animasyon · 115 KB'}</small></div>
+        <nav hidden={show3D} aria-label="Kategoriler">{categories.map(([name, Icon], index) =>
           <button key={name} aria-pressed={category===index} onClick={()=>select(index)}><Icon/>{name}</button>)}</nav>
       </div>
-      <section>{products.map(product =>
+      <div className="modes" role="group" aria-label="Önizleme">
+        <button aria-pressed={!show3D} onClick={()=>set3D(false)}>2.5D Rive</button>
+        <button aria-pressed={show3D} onClick={()=>set3D(true)}>3D GLB</button>
+      </div>
+      {show3D && <section className="glb-grid" aria-label="3D modeller">
+        <Suspense fallback={<div role="status">3D nargile yükleniyor…</div>}>
+          <Shisha3DCard price={products.find(p=>p.id==='shisha')!.price} onAdd={()=>setCount(n=>n+1)}/>
+        </Suspense>
+        <Suspense fallback={<div role="status">3D çay yükleniyor…</div>}>
+          <Tea3DCard price={products.find(p=>p.id==='tea')!.price} onAdd={()=>setCount(n=>n+1)}/>
+        </Suspense>
+      </section>}
+      <section hidden={show3D}>{products.map(product =>
         <RiveMenuCard key={product.id} product={product} hidden={!!category && category!==product.category} onAdd={()=>setCount(n=>n+1)}/>
       )}</section>
     </main>

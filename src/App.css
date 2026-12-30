@@ -62,3 +62,29 @@ input::-webkit-slider-thumb { appearance:none; width:15px; height:15px; border-r
   .stage { height:244px }
 }
 @media(max-width:390px){ nav svg { display:none } .palette { gap:5px } .details { padding-inline:5px } .row { font-size:13px } }
+.modes { display:inline-flex; background:#eeede9; padding:4px; border-radius:24px; margin-bottom:18px }
+.modes button { border:none; background:transparent; padding:9px 18px; font-weight:600 }
+.modes [aria-pressed=true] { background:white; box-shadow:0 1px 4px #0001 }
+.preview { max-width:540px; margin:0 auto 48px }
+.preview .stage { height:clamp(300px,54svh,490px); position:relative; cursor:grab }
+.preview .stage:active { cursor:grabbing }
+.preview small { position:absolute; bottom:10px; pointer-events:none; background:#ffffffcc }
+.preview .stage { transition:background .4s }
+.preview .stage[data-night=true] { background:radial-gradient(ellipse at 50% 88%,#163139,#10171d 56%,#090e13) }
+.preview .views,.preview .extras,.preview .actions { display:flex; gap:6px }
+.preview .views { position:absolute; top:10px; padding:3px; border-radius:24px; background:#ffffffde; box-shadow:0 2px 9px #0000000a }
+.preview .extras { margin:0 0 12px; flex-wrap:wrap }
+.preview :is(.views,.extras) button { font-size:12px; padding:7px 10px; gap:5px }
+.preview .extras svg { width:14px; height:14px }
+.preview .views button { border:0; background:transparent }
+.preview :is(.views,.extras) button[aria-pressed=true] { background:#20211f; color:white; border-color:#20211f }
+.preview .actions { margin-top:17px }
+.preview .actions button { margin:0; border-radius:11px; font-weight:600 }
+.preview .draw { padding:0 18px }
+.preview .draw:hover { background:#faf8f5 }
+.glb-grid { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:22px }
+.glb-grid .preview { margin:0; width:100%; max-width:none; min-width:0 }
+.tea-preview .stage[data-night=true] { background:radial-gradient(ellipse at 50% 80%,#674733,#2a211c 58%,#171411) }
+.tea-preview .actions .draw { white-space:nowrap; padding-inline:12px; font-size:12px }
+.tea-preview .actions .draw:disabled { opacity:.55; cursor:default }
+@media(max-width:720px){ .glb-grid { grid-template-columns:1fr } }
